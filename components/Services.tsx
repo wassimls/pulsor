@@ -46,8 +46,8 @@ export default function Services() {
         <div ref={titleRef} className="scroll-anim" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: "3rem", flexWrap: "wrap", gap: "1.5rem" }}>
           <div>
             <p className="section-label" style={{ marginBottom: "0.75rem" }}>Services</p>
-            <h2 style={{ fontSize: "clamp(1.9rem, 3.5vw, 3rem)", maxWidth: "480px", lineHeight: 1.1 }}>
-              Everything you need<br />to <em className="pill">dominate</em> online
+            <h2 style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)", maxWidth: "520px", lineHeight: 1.08 }}>
+              Built to <em className="pill">dominate.</em><br />Every detail.
             </h2>
           </div>
           <p style={{ color: "var(--text-3)", fontSize: "0.95rem", maxWidth: "340px", lineHeight: 1.7, alignSelf: "flex-end" }}>

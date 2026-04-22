@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
+import Stats from "@/components/Stats";
 import Process from "@/components/Process";
 import Testimonials from "@/components/Testimonials";
 import CTA from "@/components/CTA";
@@ -20,6 +21,7 @@ export default function Home() {
         <Marquee />
         <Services />
         <Work />
+        <Stats />
         <Process />
         <Testimonials />
         <CTA />

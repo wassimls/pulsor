@@ -10,16 +10,36 @@ const avatars = [
   { initials: "TB", bg: "#f3e5f5", color: "#6a1b9a" },
 ];
 
+const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+function scramble(el: HTMLElement, final: string) {
+  let iter = 0;
+  const interval = setInterval(() => {
+    el.textContent = final.split("").map((ch, i) =>
+      i < iter ? ch : CHARS[Math.floor(Math.random() * CHARS.length)]
+    ).join("");
+    if (iter >= final.length) clearInterval(interval);
+    iter += 0.4;
+  }, 35);
+}
+
 export default function Hero() {
   const counterRef = useRef<HTMLSpanElement>(null);
+  const pillRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!counterRef.current) return;
-    const obj = { v: 0 };
-    gsap.to(obj, {
-      v: 100, duration: 2.2, ease: "power2.inOut", delay: 0.3,
-      onUpdate() { if (counterRef.current) counterRef.current.textContent = Math.round(obj.v) + "%"; },
-    });
+    // bg counter
+    if (counterRef.current) {
+      const obj = { v: 0 };
+      gsap.to(obj, {
+        v: 100, duration: 2.2, ease: "power2.inOut", delay: 0.3,
+        onUpdate() { if (counterRef.current) counterRef.current.textContent = Math.round(obj.v) + "%"; },
+      });
+    }
+    // scramble "convert" pill after hero fade-in
+    const t = setTimeout(() => {
+      if (pillRef.current) scramble(pillRef.current, "convert");
+    }, 900);
+    return () => clearTimeout(t);
   }, []);
 
   return (
@@ -86,7 +106,7 @@ export default function Hero() {
           color: "var(--text)",
         }}>
           Landing pages that{" "}
-          <em className="pill">convert</em>
+          <em ref={pillRef} className="pill">convert</em>
           <br />for ambitious brands
         </h1>
 
@@ -154,14 +174,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll cue */}
-      <div style={{
-        position: "absolute", bottom: "1.75rem", left: "50%", transform: "translateX(-50%)",
-        display: "flex", flexDirection: "column", alignItems: "center", gap: "0.35rem", opacity: 0.28,
-      }}>
-        <span style={{ fontFamily: "var(--font-display)", fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase" }}>scroll</span>
-        <div style={{ width: 1, height: 28, background: "var(--text)", animation: "float 2s ease-in-out infinite" }} />
-      </div>
     </section>
   );
 }

@@ -8,7 +8,7 @@ export function useScrollReveal<T extends HTMLElement>() {
     if (!el) return;
     const obs = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) { el.classList.add("in-view"); obs.disconnect(); } },
-      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" }
+      { threshold: 0, rootMargin: "0px 0px 0px 0px" }
     );
     obs.observe(el);
     return () => obs.disconnect();

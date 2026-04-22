@@ -43,10 +43,14 @@ export default function CTA() {
               </a>
             </div>
 
-            <div style={{ display: "flex", justifyContent: "center", gap: "2rem", flexWrap: "wrap" }}>
-              {[{ i: "⚡", t: "Response in 24h" }, { i: "🔒", t: "NDA on request" }, { i: "🎯", t: "No fluff" }].map(x => (
-                <div key={x.t} style={{ fontSize: "0.82rem", color: "rgba(255,255,255,0.4)", display: "flex", gap: "0.35rem", alignItems: "center" }}>
-                  <span>{x.i}</span><span>{x.t}</span>
+            <div style={{ display: "flex", justifyContent: "center", gap: "2.5rem", flexWrap: "wrap" }}>
+              {[
+                { icon: <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v5l3 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/><circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.2"/></svg>, t: "Response in 24h" },
+                { icon: <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2" y="5" width="8" height="6" rx="1.2" stroke="currentColor" strokeWidth="1.2"/><path d="M4 5V3.5a2 2 0 014 0V5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>, t: "NDA on request" },
+                { icon: <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>, t: "No hidden fees" },
+              ].map(x => (
+                <div key={x.t} style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.38)", display: "flex", gap: "0.45rem", alignItems: "center" }}>
+                  <span style={{ color: "rgba(255,255,255,0.3)" }}>{x.icon}</span><span>{x.t}</span>
                 </div>
               ))}
             </div>

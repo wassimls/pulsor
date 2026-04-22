@@ -76,8 +76,23 @@ export default function Work() {
 
         <div ref={gridRef} className="scroll-anim-children" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.25rem" }}>
           {projects.map((p, i) => (
-            <div key={i} className="card" style={{ overflow: "hidden", cursor: "pointer", display: "flex", flexDirection: "column" }}>
-              <MockScreen color={p.color} accent={p.bg} index={i} />
+            <div key={i} className="card work-card" style={{ overflow: "hidden", cursor: "pointer", display: "flex", flexDirection: "column" }}>
+              {/* Screen with hover overlay */}
+              <div style={{ position: "relative" }}>
+                <MockScreen color={p.color} accent={p.bg} index={i} />
+                <div className="work-card-overlay" style={{
+                  position: "absolute", inset: 0,
+                  background: `${p.color}ee`,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  opacity: 0,
+                  transition: "opacity 0.25s ease",
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "0.9rem", color: "#0d0e12" }}>
+                    View project
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7.5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </div>
+                </div>
+              </div>
               <div style={{ padding: "1.2rem 1.35rem 1.4rem", flex: 1, display: "flex", flexDirection: "column" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", marginBottom: "0.5rem" }}>
                   <span className="badge" style={{ fontSize: "0.6rem", borderColor: `${p.color}28`, color: p.color, background: `${p.color}0d` }}>{p.cat}</span>
@@ -99,6 +114,7 @@ export default function Work() {
       <style>{`
         @media (max-width: 1000px) { #work .container > div:last-child { grid-template-columns: repeat(2,1fr) !important; } }
         @media (max-width: 600px)  { #work .container > div:last-child { grid-template-columns: 1fr !important; } }
+        .work-card:hover .work-card-overlay { opacity: 1 !important; }
       `}</style>
     </section>
   );

@@ -21,7 +21,7 @@ export default function Process() {
           <div ref={leftRef} className="scroll-anim" style={{ position: "sticky", top: "6rem" }}>
             <p className="section-label" style={{ marginBottom: "0.75rem" }}>Process</p>
             <h2 style={{ fontSize: "clamp(1.9rem, 3.2vw, 2.8rem)", marginBottom: "1.25rem", lineHeight: 1.1 }}>
-              Brief to live<br />in <em className="pill" style={{ fontSize: "0.9em" }}>14 days</em>
+              From brief<br />to live in <em className="pill" style={{ fontSize: "0.9em" }}>14 days</em>
             </h2>
             <p style={{ color: "var(--text-3)", fontSize: "0.95rem", lineHeight: 1.75, maxWidth: "340px", marginBottom: "2rem" }}>
               A battle-tested process built for speed without sacrificing quality. No chaos, no missed deadlines.
