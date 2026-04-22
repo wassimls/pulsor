@@ -10,10 +10,12 @@ import Testimonials from "@/components/Testimonials";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
+import Splash from "@/components/Splash";
 
 export default function Home() {
   return (
     <Providers>
+      <Splash />
       <Cursor />
       <Navbar />
       <main>
