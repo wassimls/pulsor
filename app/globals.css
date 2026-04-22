@@ -1,26 +1,364 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  /* Core palette — LIGHT theme */
+  --bg:           #ffffff;
+  --bg-soft:      #f7f7f5;
+  --bg-muted:     #f0f0ec;
+  --text:         #0d0e12;
+  --text-2:       #3a3c44;
+  --text-3:       #7a7d8a;
+  --border:       rgba(13,14,18,0.08);
+  --border-md:    rgba(13,14,18,0.12);
+
+  /* Brand */
+  --fluo:         #c2f566;
+  --fluo-dark:    #8ec830;
+  --fluo-bg:      rgba(194,245,102,0.15);
+  --fluo-border:  rgba(194,245,102,0.35);
+
+  /* Shadows */
+  --sh-sm:   0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --sh-md:   0 4px 16px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.05);
+  --sh-lg:   0 12px 40px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --sh-fluo: 0 4px 20px rgba(142,200,48,0.35);
+
+  /* Fonts */
+  --font-display: 'Sora', Arial, sans-serif;
+  --font-body:    'Plus Jakarta Sans', Arial, sans-serif;
+
+  /* Easing */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --nav-h: 4.5rem;
+  --section-py: 6rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Force light theme — override Tailwind v4 dark-mode preflight */
+@layer base {
+  html, body { background: #ffffff !important; color: #0d0e12 !important; color-scheme: light !important; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff !important;
+  color: #0d0e12 !important;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── Cursor ── */
+#cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--text);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .15s ease, height .15s ease, background .2s ease;
+  will-change: transform;
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(13,14,18,0.2);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width .25s var(--ease-expo), height .25s var(--ease-expo), border-color .2s ease;
+  will-change: transform;
+}
+body:has(a:hover) #cursor-ring,
+body:has(button:hover) #cursor-ring {
+  width: 54px; height: 54px;
+  border-color: var(--fluo-dark);
+}
+
+/* ── Typography ── */
+h1,h2,h3,h4,h5 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+
+/* ── Layout ── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ── Dotted grid (hero bg) ── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(13,14,18,0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Separator ── */
+.sep {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Tags / Badges ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-md);
+  background: var(--bg-soft);
+  color: var(--text-2);
+}
+.badge-fluo {
+  border-color: var(--fluo-border);
+  background: var(--fluo-bg);
+  color: #4a7a00;
+}
+.badge-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #5cb800;
+  animation: blink 2s ease-in-out infinite;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+  transition: transform .18s var(--ease-expo), box-shadow .18s ease;
+}
+.btn-dark {
+  background: var(--text);
+  color: #fff;
+  box-shadow: var(--sh-sm);
+}
+.btn-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-md);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border-md);
+}
+.btn-outline:hover {
+  background: var(--bg-soft);
+  transform: translateY(-2px);
+}
+.btn-fluo {
+  background: var(--fluo);
+  color: var(--text);
+  box-shadow: var(--sh-fluo);
+}
+.btn-fluo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(142,200,48,0.45);
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--sh-sm);
+  transition: box-shadow .2s ease, transform .2s var(--ease-expo), border-color .2s ease;
+}
+.card:hover {
+  box-shadow: var(--sh-lg);
+  transform: translateY(-3px);
+  border-color: var(--border-md);
+}
+
+/* ── Inline highlight pill (like heysimon) ── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08em 0.4em 0.1em;
+  border-radius: 0.28em;
+  background: var(--fluo);
+  color: var(--text);
+  font-style: normal;
+}
+
+/* ── Avatar stack ── */
+.avatar-stack {
+  display: flex;
+  align-items: center;
+}
+.avatar-stack .av {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  margin-left: -8px;
+  background: var(--bg-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--text-2);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.avatar-stack .av:first-child { margin-left: 0; }
+
+/* ── Marquee ── */
+.marquee-wrap { overflow: hidden; width: 100%; }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ── Stat ── */
+.stat-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--text);
+}
+
+/* ── Nav link ── */
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color .15s ease;
+  letter-spacing: -0.01em;
+}
+.nav-link:hover { color: var(--text); }
+
+/* ── Section label ── */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ── Process number ── */
+.process-num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-md);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-2);
+}
+.process-num.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-soft); }
+::-webkit-scrollbar-thumb { background: rgba(13,14,18,0.15); border-radius: 2px; }
+
+/* ── Selection ── */
+::selection { background: var(--fluo); color: var(--text); }
+
+/* ── Keyframes ── */
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+@keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+@keyframes spin-ring { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+/* ── CSS animations — no JS dependency ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* Hero: plays immediately on load */
+.hero-anim {
+  animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) both;
+}
+.hero-anim-1 { animation-delay: 0.15s; }
+.hero-anim-2 { animation-delay: 0.30s; }
+.hero-anim-3 { animation-delay: 0.45s; }
+.hero-anim-4 { animation-delay: 0.58s; }
+.hero-anim-5 { animation-delay: 0.68s; }
+
+/* Scroll sections: paused until .in-view added by IntersectionObserver */
+.scroll-anim {
+  animation: fadeUp 0.75s cubic-bezier(0.16,1,0.3,1) both paused;
+}
+.scroll-anim.in-view {
+  animation-play-state: running;
+}
+/* stagger children via --i CSS var */
+.scroll-anim-children > * {
+  animation: fadeUp 0.75s cubic-bezier(0.16,1,0.3,1) both paused;
+}
+.scroll-anim-children.in-view > *:nth-child(1)  { animation-play-state: running; animation-delay: 0.00s; }
+.scroll-anim-children.in-view > *:nth-child(2)  { animation-play-state: running; animation-delay: 0.07s; }
+.scroll-anim-children.in-view > *:nth-child(3)  { animation-play-state: running; animation-delay: 0.14s; }
+.scroll-anim-children.in-view > *:nth-child(4)  { animation-play-state: running; animation-delay: 0.21s; }
+.scroll-anim-children.in-view > *:nth-child(5)  { animation-play-state: running; animation-delay: 0.28s; }
+.scroll-anim-children.in-view > *:nth-child(6)  { animation-play-state: running; animation-delay: 0.35s; }
+.scroll-anim-children.in-view > *:nth-child(7)  { animation-play-state: running; animation-delay: 0.42s; }
+.scroll-anim-children.in-view > *:nth-child(8)  { animation-play-state: running; animation-delay: 0.49s; }
+.scroll-anim-children.in-view > *:nth-child(9)  { animation-play-state: running; animation-delay: 0.56s; }
+.scroll-anim-children.in-view > *:nth-child(10) { animation-play-state: running; animation-delay: 0.63s; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  :root { --section-py: 4rem; }
+  .container { padding: 0 1.25rem; }
 }
